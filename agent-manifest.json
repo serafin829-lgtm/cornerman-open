@@ -1,0 +1,86 @@
+{
+  "brand": "CornerMan Open — Agentic Boxing Studio",
+  "networks": [
+    {
+      "name": "cornerman_studio",
+      "front_man": "cornerman_front_desk",
+      "hocon": "./cornerman_studio.network.json",
+      "description": "Multi-agent boxing & conditioning studio: inspect live sessions, calculate glove sizing & hydration, generate periodized weekly plans, and reserve demo classes with human-in-the-loop confirmation.",
+      "tags": [
+        "agentified-website",
+        "multi-agent",
+        "boxing",
+        "fitness",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Which beginner-friendly boxing or conditioning sessions have open spots this week?",
+        "I weigh 78 kg and want to do heavy bag work plus light sparring. What glove weight, wrap length, and hydration do I need?",
+        "Build a 4-day intermediate boxing conditioning plan focused on footwork and anaerobic endurance, with a mild left shoulder caution.",
+        "Reserve a spot for Alex Rivera in the Tuesday Technical Footwork & Jab Lab session.",
+        "Can you prescribe a rapid 6 kg water cut in 48 hours or process a paid monthly membership?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local deterministic tools and accepts cross-site discovery via .well-known/nsdeploy.json and .well-known/nsdeploy-agent.json and bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cornerman_studio",
+    "front_man": "cornerman_front_desk",
+    "available": false,
+    "reason": "Static client-side bundle; runs completely in the visitor's browser at zero hosting cost."
+  },
+  "theme": {
+    "primary": "#c83228"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cornerman_studio",
+        "front_man": "cornerman_front_desk",
+        "aliases": [
+          "cornerman_studio",
+          "cornerman_front_desk",
+          "cornerman_open"
+        ],
+        "url": "cornerman_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "filter_sessions",
+      "calculate_gear_and_hydration",
+      "build_weekly_plan",
+      "reserve_session",
+      "cancel_reservation"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "cornerman_studio",
+  "front_man": "cornerman_front_desk",
+  "available": false,
+  "reason": "Static client-side bundle; runs completely in the visitor's browser at zero hosting cost."
+}
