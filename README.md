@@ -14,7 +14,7 @@ CornerMan Open is an **Open Agentic Website** demo for a fictional boxing and co
 Small local gyms and combat-sports studios often rely on simple static websites without custom booking APIs or cloud LLM backends, while athletes looking up glove weights, hydration, or weight-cut guidance online can easily encounter inconsistent or unsafe advice.
 
 **CornerMan Open** explores how a static HTML/JS site hosted at **€0/month** can work as an **Open Agentic Web node**:
-- **Deterministic Calculators training tools:** Glove weight (oz), hand-wrap length, sweat-rate hydration split (mL), and periodized weekly plans are computed by deterministic JavaScript functions shared identically between the page UI and the browser agents.
+- **Deterministic training calculators:** Glove weight (oz), hand-wrap length, sweat-rate hydration split (mL), and periodized weekly plans are computed by deterministic JavaScript functions shared identically between the page UI and the browser agents.
 - **Hard safety guardrails:** Refuses rapid dehydration / extreme weight cuts (>1.5% body mass/week) and blocks beginners from booking controlled sparring sessions.
 - **Human-in-the-loop confirmation + State Version Lock:** Irreversible actions (`reserve_session`, `cancel_reservation`) pause for an explicit browser confirmation dialog and verify `scheduleVersion` via `VersionLockGuard` so an agent cannot mutate stale page state.
 
@@ -42,25 +42,27 @@ Shared under the **MIT License** for developers building on the Open Agentic Web
 ## Run Locally & Verify Conformance
 
 ```bash
-# 1. Run deterministic unit tests (5/5 passing)
-node --test tests/cornerman.test.mjs
+# 1. Run deterministic unit & bridge tests (11/11 passing)
+node --test tests/cornerman.test.mjs tests/bridge.test.mjs
 
 # 2. Serve with CORS headers (using the official agentic-web static server)
 node /path/to/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --host 127.0.0.1 --port 8080
 
 # 3. Run the official Stage 1 Conformance Check (local, scripted model)
 node /path/to/agentic-web/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --scripted-only
-
-# 4. Run full Stage 1 Conformance Check against a public HTTPS URL with a real Otari key
-CONFORMANCE_OTARI_API_KEY=<your-otari-key> node /path/to/agentic-web/conformance/check_site.mjs https://<your-public-url>/
 ```
 
-Open the page, expand **AI model settings**, and connect **Mozilla Otari** (default), **OpenRouter** (includes free `google/gemma-4-31b-it:free`), or any OpenAI-compatible BYOK key. All studio calculators, schedule filters, demo bookings, and the Live Spec Inspector also work without an API key.
+Open the page, expand **AI model settings**, and configure any OpenAI-compatible endpoint (including a local `llama.cpp` / Ollama server on `127.0.0.1`, or another BYOK provider supported by the reference runtime). All studio calculators, schedule filters, demo bookings, and the Live Spec Inspector also work without an API key.
 
 ---
 
 ## Current Verification Status
 
-- **Official Stage 1 Conformance Check (`conformance/check_site.mjs` — local, scripted model):** **PASS** (0 FAILs in local `--local-site --scripted-only` mode; verified `S1, M1–M5, L1, N1–N12, F1, R1, P1, P3–P6`, including multi-agent routing and irreversible-action confirmation dialog in Chrome). *Full public HTTPS + real-model verification (`P2 page.model`) is pending publication and an LLM provider key.*
-- **Unit Tests (`tests/cornerman.test.mjs`):** **5/5 PASS**.
+- **Official Stage 1 conformance check (`conformance/check_site.mjs --scripted-only`):** PASS locally (`--local-site`) for this version, and on the public GitHub Pages URL for the version published before the sample-query correction (22 Dec 2026). In this mode a script stands in for the model, so it does not confirm that a real hosted model accepts the page's requests (`P2 page.model` not run).
+- **Unit and bridge tests (`tests/cornerman.test.mjs`, `tests/bridge.test.mjs`):** 11/11 pass.
+- **Local open-model smoke test (headless Chrome, `llama.cpp` on `127.0.0.1`, configured through the normal AI model settings):**
+  - `Qwen3-4B` Q4_K_M: 5 of 7 scripted conversations finished (the slowest was measured at 90.5 s by the test script); a Spanish schedule query and a glove/hydration query hit the page's 90 s turn limit on CPU. This run used the version before the sample-query day was corrected.
+  - `Qwen2.5-3B-Instruct` Q4_K_M: 6 of 7 finished; the glove/hydration query timed out twice (90 s). Out-of-range inputs were refused by the deterministic validator and a rapid water-cut/medication request was refused. This small model sometimes misreported tool data (for example, it said a session with open spots was full) and then did not attempt the confirmed booking.
+  - The booking confirmation dialog appeared and, when declined, nothing was booked. The confirmed-booking path completed with `Qwen3-4B` only.
+- **Not tested:** hosted providers (Mozilla Otari, OpenRouter or others) and calling the action bridge from another origin.
 - **Third-party notice:** The `runtime/` directory contains the official reference browser runtime from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), retaining its original `runtime/LICENSE.txt`.
