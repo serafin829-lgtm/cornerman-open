@@ -1,0 +1,49 @@
+/* Agentic Spec Inspector — MIT. Themeable through the --asi-* variables. */
+.asi-shell {
+  --asi-ink: #121316; --asi-muted: #555966; --asi-line: #dcd6ca; --asi-surface: #fff;
+  --asi-soft: #f7f5f0; --asi-accent: #b72c23; --asi-ok: #176b3d; --asi-bad: #a61b1b;
+  background: var(--asi-surface); color: var(--asi-ink); border: 1px solid var(--asi-line);
+  border-radius: 14px; padding: 28px; min-width: 0; box-shadow: 0 6px 24px rgba(18, 19, 22, .06);
+}
+.asi-shell * { box-sizing: border-box; }
+.asi-shell h3 { margin: 6px 0 0; font-size: 1.5rem; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.asi-shell h4 { margin: 0 0 12px; font-size: .98rem; }
+.asi-shell code { overflow-wrap: anywhere; font-size: .82rem; }
+.asi-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--asi-line); }
+.asi-kicker { color: var(--asi-accent); font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
+.asi-score { font-size: .78rem; font-weight: 700; color: var(--asi-ok); background: #e6f4ec; border-radius: 999px; padding: 5px 11px; }
+.asi-refresh { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--asi-ink); color: #fff; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.asi-refresh:hover { background: #2b2e36; }
+.asi-refresh:focus-visible { outline: 3px solid var(--asi-accent); outline-offset: 2px; }
+.asi-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; padding: 24px 0; }
+.asi-col { min-width: 0; }
+.asi-checks, .asi-agents, .asi-audit-list { display: grid; gap: 10px; }
+.asi-check { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: var(--asi-soft); border: 1px solid var(--asi-line); border-radius: 9px; }
+.asi-check code { flex: 1; min-width: 0; }
+.asi-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--asi-ok); }
+.asi-fail .asi-dot { background: var(--asi-bad); }
+.asi-badge { flex: none; font-size: .74rem; font-weight: 700; color: var(--asi-ok); }
+.asi-fail .asi-badge { color: var(--asi-bad); }
+.asi-agent-card { padding: 14px 16px; border: 1px solid var(--asi-line); border-left: 4px solid #8b8f99; border-radius: 9px; min-width: 0; }
+.asi-agent-card:not(.asi-frontman) { margin-left: 20px; }
+.asi-frontman { border-left-color: var(--asi-accent); background: var(--asi-soft); }
+.asi-agent-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.asi-agent-head strong { overflow-wrap: anywhere; }
+.asi-role { font-size: .76rem; font-weight: 600; color: var(--asi-muted); }
+.asi-agent-desc { margin: 6px 0 10px; font-size: .86rem; color: var(--asi-muted); }
+.asi-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.asi-pill { max-width: 100%; overflow-wrap: anywhere; font: 600 .74rem/1.4 ui-monospace, Menlo, Consolas, monospace; padding: 4px 9px; border-radius: 6px; }
+.asi-pill-tool { background: #eceef2; color: #33363f; }
+.asi-pill-agent { background: #fbe9e7; color: #8f1f18; }
+.asi-audit-wrap { padding-top: 22px; border-top: 1px solid var(--asi-line); }
+.asi-audit-list { max-height: 340px; overflow-y: auto; }
+.asi-empty { margin: 0; padding: 16px; border: 1px dashed #b9b2a4; border-radius: 9px; color: var(--asi-muted); font-size: .9rem; }
+.asi-log-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 11px 12px; font-size: .84rem; background: var(--asi-soft); border-left: 4px solid var(--asi-ok); border-radius: 7px; }
+.asi-log-row.err { border-left-color: var(--asi-bad); }
+.asi-time, .asi-ms { color: var(--asi-muted); font-size: .76rem; }
+.asi-effect { font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #e4e7ec; color: #33363f; }
+.asi-eff-write { background: #fdf0d3; color: #704b05; }
+.asi-eff-irreversible { background: #fbe0dd; color: #8f1f18; }
+.asi-summary { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .asi-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .asi-shell { padding: 18px 16px; } .asi-shell h3 { font-size: 1.25rem; } .asi-agent-card:not(.asi-frontman) { margin-left: 8px; } .asi-refresh { width: 100%; } }
