@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cornerman_studio",
+      "front_man": "cornerman_front_desk",
+      "aliases": [
+        "cornerman_studio",
+        "cornerman_front_desk",
+        "cornerman_open"
+      ],
+      "url": "cornerman_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
